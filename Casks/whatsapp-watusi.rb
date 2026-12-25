@@ -13,15 +13,14 @@ cask "whatsapp-watusi" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "WhatsApp Watusi.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-cr", "#{appdir}/WhatsApp Watusi.app"],
-                   must_succeed: false
-  end
-
   zap trash: "~/Library/Application Support/WhatsAppWatusi"
+
+  caveats <<~EOS
+    WhatsApp Watusi 3 is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
+      xattr -cr "/Applications/WhatsApp Watusi.app"
+  EOS
 end

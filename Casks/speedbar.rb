@@ -12,18 +12,17 @@ cask "speedbar" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "SpeedBar.app"
-
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-cr", "#{appdir}/SpeedBar.app"],
-                   must_succeed: false
-  end
 
   zap trash: [
     "~/Library/Application Support/SpeedBar",
     "~/Library/Preferences/com.timurabi3.speedbar.plist",
   ]
+
+  caveats <<~EOS
+    SpeedBar is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
+      xattr -cr "/Applications/SpeedBar.app"
+  EOS
 end

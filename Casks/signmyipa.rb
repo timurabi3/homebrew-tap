@@ -13,15 +13,14 @@ cask "signmyipa" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "SignMyIPA.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-cr", "#{appdir}/SignMyIPA.app"],
-                   must_succeed: false
-  end
-
   zap trash: "~/Library/Preferences/com.timurabi3.signmyipa.plist"
+
+  caveats <<~EOS
+    SignMyIPA is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
+      xattr -cr "/Applications/SignMyIPA.app"
+  EOS
 end

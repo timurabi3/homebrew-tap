@@ -12,18 +12,17 @@ cask "model-bar" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Codex Model Bar.app"
-
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-cr", "#{appdir}/Codex Model Bar.app"],
-                   must_succeed: false
-  end
 
   zap trash: [
     "~/Library/Application Support/CodexModelBar",
     "~/Library/Preferences/com.timurabi3.codexmodelbar.plist",
   ]
+
+  caveats <<~EOS
+    Model Bar is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
+      xattr -cr "/Applications/Codex Model Bar.app"
+  EOS
 end
