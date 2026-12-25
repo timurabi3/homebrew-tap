@@ -1,0 +1,75 @@
+name: Auto-bump Homebrew Casks
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check for new releases without committing changes"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - "Casks/*.rb"
+      - "scripts/update_casks.py"
+      - "tests/test_update_casks.py"
+      - ".github/workflows/bump-casks.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-casks
+  cancel-in-progress: false
+
+jobs:
+  validate-and-bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Verify Cask Ruby syntax
+        run: |
+          for f in Casks/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Run updater unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check & bump Casks from latest GitHub Releases
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+        run: |
+          if [ "$DRY_RUN" = "1" ]; then
+            python3 scripts/update_casks.py --dry-run
+          else
+            python3 scripts/update_casks.py
+          fi
+
+      - name: Re-verify Cask Ruby syntax after bump
+        if: github.event_name != 'push'
+        run: |
+          for f in Casks/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Commit and push bumped Casks
+        if: github.event_name != 'push' && inputs.dry_run != true
+        run: |
+          if git diff --quiet -- Casks/; then
+            echo "All Casks are already up to date."
+            exit 0
+          fi
+          CHANGED="$(git diff --name-only -- Casks/ | sed 's|^Casks/||; s|\.rb$||' | paste -sd ', ' -)"
+          git config user.name "timurabi3"
+          git config user.email "timuroral1@icloud.com"
+          git add Casks/
+          git commit -m "chore(casks): auto-bump ${CHANGED}"
+          git push origin HEAD:main
