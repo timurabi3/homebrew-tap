@@ -1,6 +1,6 @@
 cask "ayra-pet" do
-  version "1.3.0"
-  sha256 "54c174f512bf035c64634cc3036026510a13d5d145c801d9fdb7df6c8410b83f"
+  version "1.3.1"
+  sha256 "455be0ce24d7ec723be2fad24fb477a7b63bc9f26e3be39d2638b11a59ef8397"
 
   url "https://github.com/timurabi3/ayra-pet/releases/download/v#{version}/AyraPet-v#{version}-macOS.dmg"
   name "Ayra Pet"
