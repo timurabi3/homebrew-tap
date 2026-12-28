@@ -14,7 +14,7 @@ brew tap timurabi3/tap
 | **Model Bar** | `brew install --cask timurabi3/tap/model-bar` | Floating macOS prompt optimizer & model picker |
 | **SpeedBar** | `brew install --cask timurabi3/tap/speedbar` | Live download/upload speed monitor in the macOS menu bar |
 | **SignMyIPA** | `brew install --cask timurabi3/tap/signmyipa` | Native macOS iOS `.ipa` signer (Apple Silicon) |
-| **Sideloadly-Cert** | `brew install --cask timurabi3/tap/sideloadly-cert` | Sideloadly extension for Apple Developer `.p12` cert signing |
+| **Sideloadly-Cert** | `brew install --cask timurabi3/tap/sideloadly-cert` | Intel app for macOS. Apple silicon needs [Rosetta](https://support.apple.com/en-us/102527). The cask installs the ZIP without zsign. |
 | **WhatsApp Watusi 3** | `brew install --cask timurabi3/tap/whatsapp-watusi` | Standalone macOS WhatsApp with Watusi 3 (Apple Silicon) |
 
 ## Agent Skills (skills.sh)

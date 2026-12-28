@@ -18,8 +18,12 @@ cask "sideloadly-cert" do
 
   zap trash: "~/Library/Application Support/Sideloadly-Cert"
 
-  caveats <<~EOS
-    Sideloadly-Cert is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
-      xattr -cr "/Applications/Sideloadly-Cert.app"
-  EOS
+  caveats do
+    requires_rosetta
+    puts <<~EOS
+      This cask installs the Intel app from the ZIP release.
+      Certificate signing requires a separate zsign installation.
+      The app has an ad hoc signature and has not been notarized by Apple.
+    EOS
+  end
 end
