@@ -1,6 +1,6 @@
 cask "model-bar" do
-  version "1.2.96"
-  sha256 "96bab4fa24061f56f87f7ec12e2325eab0f667868c69c04bf812bc3bc1734e99"
+  version "1.2.98"
+  sha256 "bf2c36a2c4728d7427428c1e8a0f1e0a144b603e7362b985968880b948895552"
 
   url "https://github.com/timurabi3/prompt-optimizer-model-bar/releases/download/v#{version}/PromptOptimizerModelBar-macOS-universal.dmg"
   name "Prompt Optimizer Model Bar"
