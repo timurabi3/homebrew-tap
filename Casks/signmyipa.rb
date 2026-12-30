@@ -1,6 +1,6 @@
 cask "signmyipa" do
-  version "1.0.0"
-  sha256 "1a0c8bb84e254621de6be0113a08d537d093feb2a64ffa34f790d00bab760384"
+  version "1.0.1"
+  sha256 "65bfa1c9ddac4730d10bc7022055201fafd30741d1c93bfe8d29aab3ea54ea85"
 
   url "https://github.com/timurabi3/signmyipa-ios-ipa-signer-macos/releases/download/v#{version}/SignMyIPA-macOS.zip"
   name "SignMyIPA"
@@ -20,7 +20,8 @@ cask "signmyipa" do
   zap trash: "~/Library/Preferences/com.timurabi3.signmyipa.plist"
 
   caveats <<~EOS
-    SignMyIPA is ad-hoc signed (not Apple notarized). If macOS blocks the first launch, run:
-      xattr -cr "/Applications/SignMyIPA.app"
+    The package version identifies the download. The app reports 0.0.0.
+    This Apple silicon build retains its original ad hoc signature and has
+    no Apple notarization. Leave macOS protections enabled if it won't open.
   EOS
 end
